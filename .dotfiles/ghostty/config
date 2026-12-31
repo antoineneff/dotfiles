@@ -2,6 +2,8 @@ theme = Catppuccin Macchiato
 font-family = CaskaydiaCove Nerd Font
 font-size = 16
 cursor-style = underline
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo
 window-width = 105
 window-height = 30
+keybind = shift+enter=text:\x1b\r
+macos-titlebar-style = "tabs"

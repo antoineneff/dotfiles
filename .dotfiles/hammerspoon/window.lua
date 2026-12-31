@@ -1,4 +1,4 @@
-hs.window.animationDuration = 0.1
+hs.window.animationDuration = 0
 
 units = {
   topleft50             = { x = 0.00, y = 0.00, w = 0.50, h = 0.50 },

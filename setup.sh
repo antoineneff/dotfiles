@@ -19,15 +19,14 @@ brew upgrade
 # Install utils
 brew install bat
 brew install coreutils
-brew install eza
 brew install fd
 brew install gh
 brew install git
+brew install jq
+brew install mise
 brew install mole
 brew install ripgrep
 brew install tree
-brew install volta
-brew install zoxide
 
 # Install apps
 brew install discord
@@ -44,18 +43,16 @@ brew install proton-drive
 brew install proton-mail
 brew install proton-pass
 brew install protonvpn
-brew install raycast
-brew install shottr
 brew install spotify
+brew install --cask anomalyco/tap/switchblade
 brew install tableplus
-brew install thaw@beta
-brew install visual-studio-code
+brew install thaw
 brew install vlc
 brew install yaak
 brew install zed
 
 # Install font
-brew install font-cascadia-code
+brew install font-caskaydia-cove-nerd-font
 
 brew cleanup
 
@@ -69,9 +66,9 @@ mkdir dev
 # UPDATE MACOS DEFAULT SETTINGS
 ################################
 
-# Close any open System Preferences panes, to prevent them from overriding
+# Close any open System Settings panes, to prevent them from overriding
 # settings we’re about to change
-osascript -e 'tell application "System Preferences" to quit'
+osascript -e 'tell application "System Settings" to quit'
 
 # Disable the sound effects on boot
 sudo nvram StartupMute=%01
@@ -90,9 +87,6 @@ defaults write com.apple.dock autohide -bool true
 
 # Disable the warning when changing a file extension
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
-
-# Disable the “Are you sure you want to open this application?” dialog
-defaults write com.apple.LaunchServices LSQuarantine -bool false
 
 # Use column view in all Finder windows by default
 # Four-letter codes for the other view modes: `icnv`, `Nlsv`, `glyv`
@@ -125,8 +119,8 @@ defaults write com.apple.dock persistent-apps -array
 # Top left screen corner → Mission Control
 defaults write com.apple.dock wvous-tl-corner -int 2
 defaults write com.apple.dock wvous-tl-modifier -int 0
-# Top right screen corner → Desktop
-defaults write com.apple.dock wvous-tr-corner -int 4
+# Top right screen corner → Mission Control
+defaults write com.apple.dock wvous-tr-corner -int 2
 defaults write com.apple.dock wvous-tr-modifier -int 0
 
 # Disable automatic capitalization as it’s annoying when typing code
@@ -150,9 +144,6 @@ defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 # Prevent Photos from opening automatically when devices are plugged in
 defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 
-# Disable Notification Center and remove the menu bar icon
-launchctl unload -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist 2> /dev/null
-
 # Show language menu in the top right corner of the boot screen
 sudo defaults write /Library/Preferences/com.apple.loginwindow showInputMenu -bool true
 
@@ -172,10 +163,7 @@ defaults write com.apple.dock mru-spaces -bool false
 # Prevent Time Machine from prompting to use new hard drives as backup volume
 defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 
-# Disable local Time Machine backups
-hash tmutil &> /dev/null && sudo tmutil disablelocal
-
 # Kill affected applications
-for app in "Dashboard" "Dock" "Finder" "SystemUIServer" "Terminal" "NotificationCenter"; do
+for app in "Dock" "Finder" "SystemUIServer" "Terminal"; do
 	killall "$app" > /dev/null 2>&1
 done

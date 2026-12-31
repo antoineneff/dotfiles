@@ -1,0 +1,9 @@
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node"]
+experimental = true
+
+[tools]
+go = "latest"
+node = "lts"
+pnpm = "latest"
+usage = "latest"
