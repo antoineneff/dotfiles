@@ -18,16 +18,6 @@ curl https://mise.run | sh
 ~/.local/bin/mise bootstrap --from https://github.com/antoineneff/dotfiles.git --from-dir ~/dev/dotfiles --config-dir mise
 ```
 
-## Existing checkout
-
-Link `~/.config/mise` to `~/dev/dotfiles/mise` (back up any existing `~/.config/mise` first):
-
-```bash
-ln -s ~/dev/dotfiles/mise ~/.config/mise
-mise bootstrap --dry-run
-mise bootstrap
-```
-
 ## Common commands
 
 ```bash
