@@ -1,0 +1,91 @@
+[bootstrap.settings.macos.dock]
+autohide = true
+autohide_delay = 0.0
+show_recents = false
+mru_spaces = false
+apps = [
+  "/System/Applications/Mail.app",
+  "/Applications/Proton Mail.app",
+  "/Applications/Discord.app",
+  "/Applications/Firefox.app",
+  "/Applications/Spotify.app",
+  "/Applications/Zed.app",
+  "/Applications/Yaak.app",
+  "/Applications/Ghostty.app",
+  "/Applications/OpenCode.app",
+  "/Applications/Antigravity.app",
+  "/Applications/Obsidian.app",
+  "/System/Applications/System Settings.app",
+]
+
+[bootstrap.settings.macos.finder]
+show_extensions_warning = false
+preferred_view_style = "column"
+save_new_documents_to_cloud = false
+
+[bootstrap.settings.macos.keyboard]
+press_and_hold = false
+automatic_capitalization = false
+automatic_spelling_correction = false
+
+[bootstrap.settings.macos.defaults."NSGlobalDomain"]
+AppleShowAllExtensions = true
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+disable-shadow = true
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+# Hot corners: 2 = Mission Control
+wvous-tl-corner = 2
+wvous-tl-modifier = 0
+wvous-tr-corner = 2
+wvous-tr-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
+[bootstrap.settings.macos.defaults."com.apple.TimeMachine"]
+DoNotOfferNewDisksForBackup = true
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.ImageCapture"
+key = "disableHotPlug"
+host = "current"
+value = true
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.loginwindow"
+key = "showInputMenu"
+scope = "system"
+value = true
+
+[bootstrap.hooks]
+pre-defaults = 'osascript -e "tell application \"System Settings\" to quit" 2>/dev/null || true'
+post-defaults = 'for app in Dock Finder SystemUIServer; do killall "$app" >/dev/null 2>&1 || true; done'
+
+[tasks.bootstrap]
+description = "Apply remaining macOS tweaks not natively modeled by mise"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Disable boot sound effects
+if [[ "$(nvram StartupMute 2>/dev/null || true)" != *$'\t%01' ]]; then
+  sudo nvram StartupMute=%01
+fi
+
+# Show ~/Library
+if ls -ldO ~/Library | grep -q ' hidden '; then
+  chflags nohidden ~/Library
+  xattr -d com.apple.FinderInfo ~/Library 2>/dev/null || true
+fi
+
+# Show /Volumes
+if ls -ldO /Volumes | grep -q ' hidden '; then
+  sudo chflags nohidden /Volumes
+fi
+"""

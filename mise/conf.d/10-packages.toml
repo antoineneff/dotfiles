@@ -1,0 +1,40 @@
+[bootstrap.packages]
+# CLI utilities (installed into /opt/homebrew via mise's built-in brew manager)
+"brew:bat" = { os = "macos" }
+"brew:coreutils" = { os = "macos" }
+"brew:fd" = { os = "macos" }
+"brew:gh" = { os = "macos" }
+"brew:git" = { os = "macos" }
+"brew:jq" = { os = "macos" }
+"brew:mole" = { os = "macos" }
+"brew:ripgrep" = { os = "macos" }
+"brew:tree" = { os = "macos" }
+
+# Desktop apps
+"brew-cask:anomalyco/tap/hex" = { os = "macos" }
+"brew-cask:anomalyco/tap/switchblade" = { os = "macos" }
+"brew-cask:antigravity" = { os = "macos" }
+"brew-cask:discord" = { os = "macos" }
+"brew-cask:firefox" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:hammerspoon" = { os = "macos" }
+"brew-cask:karabiner-elements" = { os = "macos" }
+"brew-cask:keka" = { os = "macos" }
+"brew-cask:loopback" = { os = "macos" }
+"brew-cask:mos" = { os = "macos" }
+"brew-cask:obsidian" = { os = "macos" }
+"brew-cask:opencode-desktop" = { os = "macos" }
+"brew-cask:orbstack" = { os = "macos" }
+"brew-cask:proton-drive" = { os = "macos" }
+"brew-cask:proton-mail" = { os = "macos" }
+"brew-cask:proton-pass" = { os = "macos" }
+"brew-cask:protonvpn" = { os = "macos" }
+"brew-cask:spotify" = { os = "macos" }
+"brew-cask:tableplus" = { os = "macos" }
+"brew-cask:thaw" = { os = "macos" }
+"brew-cask:vlc" = { os = "macos" }
+"brew-cask:yaak" = { os = "macos" }
+"brew-cask:zed" = { os = "macos" }
+
+# Fonts
+"brew-cask:font-caskaydia-cove-nerd-font" = { os = "macos" }

@@ -1,0 +1,26 @@
+[bootstrap.directories."~/dev"]
+
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
+
+[dotfile_groups.zsh]
+root = "zsh"
+target = "~"
+
+[dotfile_groups.git]
+root = "git"
+target = "~"
+
+[dotfile_groups.hammerspoon]
+root = "hammerspoon"
+target = "~/.hammerspoon"
+
+[dotfile_groups.oh-my-zsh]
+root = "oh-my-zsh"
+target = "~/.oh-my-zsh/custom"
+
+[dotfiles]
+"~/Library/Application Support/com.mitchellh.ghostty/config" = { source = "~/dev/dotfiles/dotfiles/ghostty/config" }
+# Karabiner atomically rewrites its config file, which breaks symlinks
+"~/.config/karabiner/karabiner.json" = { source = "~/dev/dotfiles/dotfiles/karabiner/karabiner.json", mode = "copy" }

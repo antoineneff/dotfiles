@@ -2,8 +2,17 @@
 idiomatic_version_file_enable_tools = ["python", "node"]
 experimental = true
 
+[settings.dotfiles]
+root = "~/dev/dotfiles/dotfiles"
+
 [tools]
 go = "latest"
 node = "lts"
 pnpm = "latest"
 usage = "latest"
+
+[bootstrap.macos]
+command_line_tools = true
+
+[bootstrap.brew]
+adopt = true
