@@ -20,7 +20,14 @@ target = "~/.hammerspoon"
 root = "oh-my-zsh"
 target = "~/.oh-my-zsh/custom"
 
+[dotfile_groups.switchblade]
+root = "switchblade"
+target = "~/.config/switchblade"
+mode = "copy"
+
 [dotfiles]
 "~/Library/Application Support/com.mitchellh.ghostty/config" = { source = "~/dev/dotfiles/dotfiles/ghostty/config" }
 # Karabiner atomically rewrites its config file, which breaks symlinks
 "~/.config/karabiner/karabiner.json" = { source = "~/dev/dotfiles/dotfiles/karabiner/karabiner.json", mode = "copy" }
+"~/.config/opencode/AGENTS.md" = { source = "~/dev/dotfiles/dotfiles/opencode/AGENTS.md" }
+"~/.config/zed/settings.json" = { source = "~/dev/dotfiles/dotfiles/zed/settings.json" }

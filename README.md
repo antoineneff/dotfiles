@@ -9,7 +9,7 @@ Personal macOS dotfiles and machine setup powered by [mise](https://mise.jdx.dev
   - `conf.d/10-packages.toml` — CLI utilities, desktop apps, and fonts (`brew:` / `brew-cask:`)
   - `conf.d/20-dotfiles.toml` — Directories, Oh My Zsh repos, and dotfile links/copies
   - `conf.d/30-macos.toml` — macOS `defaults`, hooks, and remaining system tweaks
-- `dotfiles/` — Application configuration files (Zsh, Oh My Zsh, Git, Ghostty, Hammerspoon, Karabiner)
+- `dotfiles/` — Application configuration files (Zsh, Oh My Zsh, Git, Ghostty, Hammerspoon, Karabiner, OpenCode, Switchblade, Zed)
 
 ## Fresh macOS install
 
