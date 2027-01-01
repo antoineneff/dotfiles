@@ -63,13 +63,22 @@ key = "showInputMenu"
 scope = "system"
 value = true
 
+[bootstrap.files."/etc/pam.d/sudo_local"]
+content = """
+# sudo_local: local customizations for sudo
+auth       sufficient     pam_tid.so
+"""
+owner = "root"
+group = "wheel"
+mode = "0444"
+
 [bootstrap.hooks]
 pre-defaults = 'osascript -e "tell application \"System Settings\" to quit" 2>/dev/null || true'
 post-defaults = 'for app in Dock Finder SystemUIServer; do killall "$app" >/dev/null 2>&1 || true; done'
 
 [tasks.bootstrap]
 description = "Apply remaining macOS tweaks not natively modeled by mise"
-run = """
+run = '''
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -88,4 +97,33 @@ fi
 if ls -ldO /Volumes | grep -q ' hidden '; then
   sudo chflags nohidden /Volumes
 fi
-"""
+
+# Use U.S. International - PC as the sole keyboard layout
+current_layout="$(defaults read com.apple.HIToolbox AppleCurrentKeyboardLayoutInputSourceID 2>/dev/null || true)"
+enabled_layouts="$(defaults read com.apple.HIToolbox AppleEnabledInputSources 2>/dev/null || true)"
+if [[ "$current_layout" != "com.apple.keylayout.USInternational-PC" ]] || grep -Eq '"KeyboardLayout Name" = ("U\.S\."|ABC);' <<< "$enabled_layouts"; then
+  swift - <<'SWIFT'
+import Carbon
+import Foundation
+
+let targetID = "com.apple.keylayout.USInternational-PC"
+let targetFilter = [kTISPropertyInputSourceID as String: targetID] as CFDictionary
+guard let targetList = TISCreateInputSourceList(targetFilter, true)?.takeRetainedValue() as? [TISInputSource],
+      let target = targetList.first else {
+  fputs("Keyboard layout \(targetID) not found\n", stderr)
+  exit(1)
+}
+
+TISEnableInputSource(target)
+TISSelectInputSource(target)
+
+for unwantedID in ["com.apple.keylayout.US", "com.apple.keylayout.ABC"] {
+  let filter = [kTISPropertyInputSourceID as String: unwantedID] as CFDictionary
+  if let list = TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource],
+     let src = list.first {
+    TISDisableInputSource(src)
+  }
+}
+SWIFT
+fi
+'''

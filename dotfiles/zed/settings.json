@@ -28,6 +28,9 @@
   "vim_mode": false,
   "show_edit_predictions": false,
   "soft_wrap": "editor_width",
+  "auto_install_extensions": {
+    "catppuccin": true
+  },
   "theme": "Catppuccin Macchiato",
   "project_panel": {
     "dock": "right",
