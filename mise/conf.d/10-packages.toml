@@ -2,6 +2,9 @@
 # CLI utilities (installed into /opt/homebrew via mise's built-in brew manager)
 "brew:bat" = { os = "macos" }
 "brew:coreutils" = { os = "macos" }
+"brew:docker" = { os = "macos" }
+"brew:docker-buildx" = { os = "macos" }
+"brew:docker-compose" = { os = "macos" }
 "brew:fd" = { os = "macos" }
 "brew:gh" = { os = "macos" }
 "brew:git" = { os = "macos" }
@@ -24,7 +27,6 @@
 "brew-cask:mos" = { os = "macos" }
 "brew-cask:obsidian" = { os = "macos" }
 "brew-cask:opencode-desktop" = { os = "macos" }
-"brew-cask:orbstack" = { os = "macos" }
 "brew-cask:proton-drive" = { os = "macos" }
 "brew-cask:proton-mail" = { os = "macos" }
 "brew-cask:proton-pass" = { os = "macos" }
@@ -33,6 +35,7 @@
 "brew-cask:tableplus" = { os = "macos" }
 "brew-cask:thaw" = { os = "macos" }
 "brew-cask:vlc" = { os = "macos" }
+"brew-cask:vmpal" = { os = "macos" }
 "brew-cask:yaak" = { os = "macos" }
 "brew-cask:zed" = { os = "macos" }
 
