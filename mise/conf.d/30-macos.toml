@@ -36,6 +36,7 @@ NSAutomaticQuoteSubstitutionEnabled = false
 
 [bootstrap.settings.macos.defaults."com.apple.screencapture"]
 disable-shadow = true
+show-thumbnail = false
 
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 # Hot corners: 2 = Mission Control
