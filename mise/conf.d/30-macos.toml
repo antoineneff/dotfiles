@@ -126,4 +126,13 @@ for unwantedID in ["com.apple.keylayout.US", "com.apple.keylayout.ABC"] {
 }
 SWIFT
 fi
+
+# Ensure macOS fontd has indexed CaskaydiaCove Nerd Font in ~/Library/Fonts
+if ls ~/Library/Fonts/CaskaydiaCove*.ttf >/dev/null 2>&1; then
+  registered_fonts="$(atsutil fonts -list 2>/dev/null || true)"
+  if ! grep -Fq "CaskaydiaCove Nerd Font" <<< "$registered_fonts"; then
+    atsutil databases -removeUser
+    killall fontd >/dev/null 2>&1 || true
+  fi
+fi
 '''
